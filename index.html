@@ -1,38 +1,13 @@
-<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pautang Tracker</title><style>body{font-family:Arial;background:#f3f4f6;padding:12px}h1{font-size:21px}.card{border-radius:15px;padding:13px;color:#fff;margin-bottom:10px}.g{background:#14532d}.b{background:#1d4ed8}.o{background:#9a3412}b{font-size:22px;display:block}input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:4px}label{font-weight:bold;font-size:13px;display:block;margin-top:12px}.box{background:#fff;padding:15px;border-radius:15px;margin-top:10px}button{width:100%;background:#16a34a;color:#fff;border:none;padding:13px;border-radius:25px;font-weight:bold;margin-top:12px}canvas{width:100%;height:120px;border:2px dashed #999;border-radius:10px;background:#fff}.item{background:#fff;padding:12px;border-radius:12px;margin-top:10px}.item img{width:80px;height:80px;object-fit:cover;border-radius:8px}.hulog{display:flex;gap:6px;margin-top:8px}.hulog input{flex:1}.hulog button{width:110px;padding:10px;margin:0;background:#2563eb}.bal{font-size:18px;color:#dc2626;font-weight:bold}</style></head><body>
-<h1>Pautang Dashboard</h1><p style="color:#666;font-size:13px">Araw-araw na hulog - auto save.</p>
-<div class="card g"><small>Total Pinautang</small><b id="td">₱0</b><small id="tc">0 borrowers</small></div>
-<div class="card b"><small>Active Loans</small><b id="ac">0</b><small id="oc">0 overdue • Singilin: <span id="singil">₱0</span></small></div>
-<div class="card o"><small>Total Na-Kolekta (Hulog)</small><b id="col">₱0</b></div>
+
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pautang Tracker</title><style>body{font-family:Arial;background:#f3f4f6;padding:12px}h1{font-size:21px}.card{border-radius:15px;padding:13px;color:#fff;margin-bottom:10px}.g{background:#14532d}.b{background:#1d4ed8}.o{background:#9a3412}b{font-size:22px;display:block}input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:4px}label{font-weight:bold;font-size:13px;display:block;margin-top:12px}.box{background:#fff;padding:15px;border-radius:15px;margin-top:10px}button{width:100%;background:#16a34a;color:#fff;border:none;padding:13px;border-radius:25px;font-weight:bold;margin-top:12px}canvas{width:100%;height:120px;border:2px dashed #999;border-radius:10px;background:#fff}.item{background:#fff;padding:12px;border-radius:12px;margin-top:10px}.item img{width:80px;height:80px;object-fit:cover;border-radius:8px}</style></head><body>
+<h1>Pautang Dashboard</h1><p style="color:#666;font-size:13px">Auto-save sa cellphone mo.</p>
+<div class="card g"><small>Total Disbursed</small><b id="td">₱0</b><small id="tc">0 borrowers</small></div>
+<div class="card b"><small>Active Loans</small><b id="ac">0</b><small id="oc">0 overdue</small></div>
+<div class="card o"><small>Total Collected</small><b id="col">₱0</b></div>
 <div class="box"><h3>📝 Bagong Nangutang</h3>
 <label>Buong Pangalan *</label><input id="n" placeholder="Maria Santos">
 <label>Address *</label><textarea id="a" placeholder="Muzon, San Jose Del Monte"></textarea>
-<label>Magkano Inutang *</label><input id="m" type="number" placeholder="5000" oninput="calc()">
-<label>Magkano Babayaran Lahat *</label><input id="t" type="number" placeholder="6000"><small style="color:#666">Hal. 5000 utang = 6000 babayaran (may tubo 1000)</small>
-<label>Daily Hulog *</label><input id="dh" type="number" placeholder="100" value="100">
+<label>Magkano Utang *</label><input id="m" type="number" placeholder="5000">
 <label>Due Date *</label><input id="d" type="date">
 <label>Contact Number *</label><input id="c" placeholder="0912-345-6789">
-<label>Picture ng ID</label><input id="pic" type="file" accept="image/*">
-<label>Pirma Dito</label><canvas id="sig"></canvas><button onclick="clearSig()" style="background:#eee;color:#333;padding:8px">Bura Pirma</button>
-<label>Petsa Nangutang</label><input id="pd" type="date">
-<button onclick="save()">💾 I-SAVE</button></div>
-<div id="list"></div>
-<script>
-let L=JSON.parse(localStorage.getItem('p2')||'[]'),idP='',sigD='';
-let cv=document.getElementById('sig'),ctx=cv.getContext('2d'),dr=false;
-function rs(){cv.width=cv.offsetWidth;cv.height=120}window.onload=rs;
-function calc(){let m=parseFloat(document.getElementById('m').value);if(m)document.getElementById('t').value=Math.round(m*1.2)}
-function p(e){let r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:t.clientX-r.left,y:t.clientY-r.top}}
-cv.addEventListener('mousedown',e=>{dr=true;ctx.beginPath();let q=p(e);ctx.moveTo(q.x,q.y)});
-cv.addEventListener('mousemove',e=>{if(!dr)return;let q=p(e);ctx.lineTo(q.x,q.y);ctx.stroke();sigD=cv.toDataURL()});
-addEventListener('mouseup',()=>dr=false);
-cv.addEventListener('touchstart',e=>{e.preventDefault();dr=true;ctx.beginPath();let q=p(e);ctx.moveTo(q.x,q.y)});
-cv.addEventListener('touchmove',e=>{e.preventDefault();if(!dr)return;let q=p(e);ctx.lineTo(q.x,q.y);ctx.stroke();sigD=cv.toDataURL()});
-cv.addEventListener('touchend',()=>dr=false);
-function clearSig(){ctx.clearRect(0,0,cv.width,cv.height);sigD=''}
-document.getElementById('pic').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>idP=r.result;r.readAsDataURL(f)};
-document.getElementById('pd').valueAsDate=new Date();
-function save(){let n=document.getElementById('n').value,a=document.getElementById('a').value,m=parseFloat(document.getElementById('m').value),t=parseFloat(document.getElementById('t').value),dh=parseFloat(document.getElementById('dh').value),d=document.getElementById('d').value,c=document.getElementById('c').value,pd=document.getElementById('pd').value;if(!n||!a||!m||!t||!d||!c){alert('Kulang pa! Fill up mo lahat ng may *');return}L.unshift({n,a,m,t,dh,d,c,pd,id:idP,sig:sigD,paid:0});localStorage.setItem('p2',JSON.stringify(L));alert('Na-save na si '+n+' - Babayaran '+t);location.reload()}
-function hulog(i){let v=parseFloat(document.getElementById('h'+i).value);if(!v||v<=0){alert('Ilagay mo magkano hulog');return}let x=L[i];let bal=x.t-x.paid;if(v>bal)v=bal;x.paid+=v;localStorage.setItem('p2',JSON.stringify(L));alert('Na-hulog ₱'+v+'! Balance na lang ni '+x.n+' ay ₱'+(x.t-x.paid).toLocaleString());render()}
-function del(i){if(confirm('Burahin si '+L[i].n+'?')){L.splice(i,1);localStorage.setItem('p2',JSON.stringify(L));render()}}
-function render(){let all=0,col=0,act=0,ov=0,singil=0,today=new Date().toISOString().slice(0,10);L.forEach(x=>{all+=x.m;col+=x.paid;let bal=x.t-x.paid;if(bal>0){act++;singil+=x.dh;if(x.d<today)ov++}});document.getElementById('td').innerText='₱'+all.toLocaleString();document.getElementById('tc').innerText=L.length+' borrowers';document.getElementById('ac').innerText=act;document.getElementById('oc').innerText=ov+' overdue';document.getElementById('singil').innerText='₱'+singil.toLocaleString();document.getElementById('col').innerText='₱'+col.toLocaleString();document.getElementById('list').innerHTML=L.map((x,i)=>{let bal=x.t-x.paid;return `<div class="item"><b>${x.n}</b> - ${bal<=0?'PAID ✅':x.d<today?'OVERDUE ❌':'ACTIVE'}<br><small>${x.a}<br>📞 ${x.c}<br>💰 Utang: ₱${x.m.toLocaleString()} • Babayaran: ₱${x.t.toLocaleString()} • Due: ${x.d}<br>✅ Nai-hulog na: ₱${x.paid.toLocaleString()}</small><br><span class="bal">Balance: ₱${bal.toLocaleString()}</span><br><small>Daily Hulog: ₱${x.dh.toLocaleString()}</small>${x.id?`<br><img src="${x.id}">`:''}${x.sig?`<br><small>Pirma:</small><br><img src="${x.sig}" style="width:120px;height:50px">`:''}${bal>0?`<div class="hulog"><input id="h${i}" type="number" value="${x.dh}" placeholder="100"><button onclick="hulog(${i})">💰 Hulog</button></div>`:''}<button onclick="del(${i})" style="background:#fee2e2;color:#991b1b">Burahin</button></div>`}).join('')}render();
-</script></body></html>
+<label>Picture ng ID</label><
